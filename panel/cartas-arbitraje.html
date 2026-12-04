@@ -1,0 +1,322 @@
+<title>Cartas Arbitraje</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: barra lateral fija de secciones + área de trabajo; lista a la izquierda, detalle a la derecha. Tokens de Clarity. */
+:root{--s0:#fafaf7;--s1:#ffffff;--s2:#f1f0eb;--bd:#dcdad3;--bds:#8a877e;--ink:#1c1b18;--mut:#57544c;--acc:#0f766e;--acch:#115e59;--acci:#ffffff;--tint:#e3f1ee;--ok:#15803d;--warn:#a15c07;--err:#b42318;--info:#1d5fa8;--sh:0 1px 2px rgba(28,27,24,.06),0 1px 3px rgba(28,27,24,.08);
+--sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s0:#121413;--s1:#1b1e1c;--s2:#0c0d0c;--bd:#2e322f;--bds:#6b716d;--ink:#f2f1ec;--mut:#b9b7ae;--acc:#2dd4bf;--acch:#5eead4;--acci:#0b1f1d;--tint:#14332f;--ok:#4ade80;--warn:#fbbf24;--err:#f87171;--info:#7cb6f2;--sh:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--s0:#121413;--s1:#1b1e1c;--s2:#0c0d0c;--bd:#2e322f;--bds:#6b716d;--ink:#f2f1ec;--mut:#b9b7ae;--acc:#2dd4bf;--acch:#5eead4;--acci:#0b1f1d;--tint:#14332f;--ok:#4ade80;--warn:#fbbf24;--err:#f87171;--info:#7cb6f2;--sh:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--s0);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--ink)}a:hover{color:var(--acch)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.app{display:flex;flex-wrap:wrap;gap:0 24px;min-height:100%}
+.side{flex:1 1 200px;max-width:240px;padding-block:24px;display:flex;flex-direction:column;gap:24px}
+.main{flex:999 1 560px;min-width:0;padding-block:32px;display:flex;flex-direction:column;gap:24px}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none}
+.nav[aria-current]{background:var(--tint);font-weight:600}
+h1{margin:0;font-size:24px;line-height:32px;font-weight:600;text-wrap:balance}
+h2{margin:0;font-size:16px;line-height:24px;font-weight:600}
+p{margin:0}
+.cap{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.01em;color:var(--mut)}
+.sm{font-size:14px;line-height:20px}.mut{color:var(--mut)}
+.mono{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums}
+.big{font-size:24px;line-height:32px;font-weight:600;font-variant-numeric:tabular-nums}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--bds);background:var(--s1);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--s2)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-p{min-height:48px;background:var(--acc);border-color:var(--acc);color:var(--acci);font-size:16px}.btn-p:hover{background:var(--acch)}
+.pill{min-height:44px;padding:0 16px;border-radius:9999px;border:1px solid var(--bds);background:var(--s1);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pill[aria-pressed="true"],.tab[aria-selected="true"]{background:var(--tint)}
+.tab{min-height:48px;padding:0 16px;border:0;border-radius:8px 8px 0 0;background:none;color:var(--ink);font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:24px}.col{display:flex;flex-direction:column;gap:8px}.gap24{gap:24px}.gap48{gap:48px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:8px;box-shadow:var(--sh);padding:24px;display:flex;flex-direction:column;gap:24px;min-width:0}
+.item{display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:12px;background:none;color:inherit;font-family:inherit;font-size:16px;line-height:24px;cursor:pointer;min-height:44px}
+.item[aria-pressed="true"]{background:var(--tint)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th{text-align:left;font-size:12px;line-height:16px;font-weight:500;color:var(--mut);padding:8px 12px;background:var(--s2)}
+td{padding:12px;border-top:1px solid var(--bd);font-size:14px;line-height:20px;vertical-align:top}
+.num{text-align:right}
+label{display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:20px;font-weight:600;flex:1 1 180px;min-width:0}
+input,select,textarea{min-height:44px;padding:8px 12px;border-radius:4px;border:1px solid var(--bds);background:var(--s1);color:var(--ink);font-family:inherit;font-size:16px;width:100%}
+.track{position:relative;height:8px;border-radius:9999px;background:var(--s2)}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:9999px;max-width:100%}
+.mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.note{padding:12px 16px;border-radius:8px;background:var(--s2);font-size:14px;line-height:20px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--s2)}
+.step{padding:8px 16px;border-radius:8px;background:var(--s2);font-size:14px;line-height:20px;font-weight:600}
+.bars{position:relative;height:184px;display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid var(--bds)}
+.bcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{width:100%;max-width:48px;background:var(--mut);border-radius:4px 4px 0 0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));max-width:min(560px,calc(100% - 32px));padding:12px 16px;border-radius:8px;background:var(--s1);border:1px solid var(--bd);box-shadow:0 8px 24px rgba(28,27,24,.14);font-size:14px;line-height:20px;z-index:20}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.err{color:var(--err)}.info{color:var(--info)}.b{font-weight:600}
+@media (prefers-reduced-motion:no-preference){.fill{transition:width .2s}}
+</style>
+<div class="app">
+<nav class="side" aria-label="Secciones">
+<div style="padding:0 12px"><div class="b">Cartas · Arbitraje</div><div class="cap">Panel de control</div></div>
+<div class="col" style="gap:4px" id="navs"></div>
+<div class="col" style="padding:0 12px;margin-top:auto"><div class="cap" id="week"></div><button class="btn" id="export" hidden>Exportar datos a CSV</button></div>
+</nav>
+<main class="main" id="main"><h1>Cargando el panel…</h1></main>
+</div>
+<div id="toast" role="status" hidden></div>
+<script>
+"use strict";
+const VIEWS=[['aprobaciones','Aprobaciones'],['negociaciones','Negociaciones'],['inventario','Inventario'],['agentes','Agentes'],['evaluaciones','Evaluaciones'],['plataformas','Plataformas']];
+const DEF={fx:18,tope:65,feeEbay:18,feeWhatnot:12,feeML:15,iva:16,isr:2.5,empaque:120,envio:150,bulk:0.5,minEbayUsd:15,minMLmxn:100,pausaValuador:false,inicio:null,catalogo:null};
+const COND={NM:['Casi nueva',1],LP:['Poco jugada',.8],MP:['Jugada',.6],HP:['Muy jugada',.4],DMG:['Dañada',.25]};
+const ORD=['NM','LP','MP','HP','DMG'];
+const CANALES=['eBay','Whatnot','Mercado Libre','Bulk'];
+const S={lotes:[],cartas:[],ofertas:[],eventos:[],cfg:{...DEF},ready:false,ui:{files:[],tab:'eBay'}};
+let db=null,sample=null,assets=null,downloads=null,catalog=null,pending=false;
+const main=document.getElementById('main');
+
+function $(t,a,...c){const e=document.createElement(t);for(const k in a||{}){const v=a[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(typeof v==='boolean')e[k]=v;else e.setAttribute(k,v);}for(const x of c.flat(9)){if(x==null||x===false)continue;e.append(x.nodeType?x:document.createTextNode(String(x)));}return e;}
+const money=(n,cur)=>(cur||'$')+Math.round(n||0).toLocaleString('es-MX');
+const pct=n=>Math.round(n)+'%';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const days=(a,b)=>Math.max(0,Math.round((new Date(b)-new Date(a))/864e5));
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const ago=iso=>{const m=Math.round((Date.now()-new Date(iso))/6e4);return m<1?'ahora':m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d'};
+let toastT;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},7000)}
+const fail=e=>toast('No se pudo guardar: '+(e&&e.message||e)+'. Intenta de nuevo.');
+const val=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+const numv=id=>{const n=parseFloat(val(id).replace(/[^0-9.]/g,''));return isFinite(n)?n:null};
+
+/* ---- reglas de negocio ---- */
+function canalDe(mxn,usd){const c=S.cfg;return usd>=c.minEbayUsd?'eBay':mxn>=c.minMLmxn?'Mercado Libre':'Bulk'}
+function netoVenta(precio,canal){const c=S.cfg;if(canal==='eBay')return precio*(1-c.feeEbay/100);if(canal==='Whatnot')return precio*(1-c.feeWhatnot/100);if(canal==='Mercado Libre')return precio*(1-c.feeML/100)-precio*c.iva/(100+c.iva)-precio*c.isr/100;return precio}
+const cartasDe=id=>S.cartas.filter(c=>c.lote===id);
+function valorLote(l){const cs=cartasDe(l.id);if(!cs.length&&!l.comunes)return null;let v=0;for(const c of cs){if(c.falsa)continue;v+=c.canal==='Bulk'?S.cfg.bulk:netoVenta(c.valuado||0,c.canal)}v+=(l.comunes||0)*S.cfg.bulk-S.cfg.empaque-S.cfg.envio;return Math.max(0,v)}
+const topeDe=v=>Math.floor(v*S.cfg.tope/100);
+const lote=id=>S.lotes.find(l=>l.id===id);
+const upLote=(id,d)=>db.doc('lotes/'+id).update(d);
+const logEv=(agente,texto,tipo)=>db.collection('eventos').add({agente,texto,tipo:tipo||'ok',t:new Date().toISOString()}).catch(()=>{});
+function nextId(pre,list){const n=list.reduce((m,x)=>Math.max(m,parseInt(String(x.id).split('-')[1])||0),0)+1;return pre+'-'+String(n).padStart(3,'0')}
+
+/* ---- fotos ---- */
+function shrink(file,lim){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('No se pudo leer la foto')),'image/jpeg',.85)};img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('El archivo '+file.name+' no es una foto que se pueda leer'))};img.src=u})}
+async function guardarFotos(l,files){const blobs=await Promise.all([...files].map(f=>shrink(f)));if(!assets){S.ui.files=blobs;S.ui.filesLote=l.id;toast('Fotos listas para valuar en esta sesión. No se guardan porque esta vista no puede almacenar archivos.');render(true);return}const ids=[];for(const b of blobs){const r=await assets.upload(b);ids.push(r.id)}await upLote(l.id,{fotos:[...(l.fotos||[]),...ids],etapa:l.etapa==='Fotos pendientes'?'Por valuar':l.etapa});toast(ids.length+' fotos guardadas en '+l.id+'.')}
+async function blobsDe(l){if(l.fotos&&l.fotos.length){const out=[];for(const id of l.fotos){const r=await fetch('/_blob/'+id);if(!r.ok)throw new Error('No se pudo abrir una foto guardada');out.push(await r.blob())}return out}if(S.ui.filesLote===l.id)return S.ui.files;return[]}
+
+/* ---- catálogo de PriceCharting ---- */
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9#]+/g,' ').trim();
+function parseCSV(text){const rows=[];let row=[],cur='',q=false;for(let i=0;i<text.length;i++){const ch=text[i];if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}else if(ch==='"')q=true;else if(ch===','){row.push(cur);cur=''}else if(ch==='\n'){row.push(cur);rows.push(row);row=[];cur=''}else if(ch!=='\r')cur+=ch}if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+function buildCatalog(text){const rows=parseCSV(text);if(rows.length<2)throw new Error('El archivo no tiene filas');const h=rows[0].map(x=>norm(x).replace(/ /g,'-'));const iN=h.indexOf('product-name'),iS=h.indexOf('console-name'),iP=h.indexOf('loose-price');if(iN<0||iP<0)throw new Error('Faltan las columnas product-name y loose-price del archivo de PriceCharting');const out=[];for(let i=1;i<rows.length;i++){const r=rows[i],set=norm(r[iS]);if(iS>=0&&!set.includes('pokemon'))continue;const raw=String(r[iP]||''),n=parseFloat(raw.replace(/[^0-9.]/g,''));if(!isFinite(n)||n<=0)continue;out.push({n:norm(r[iN]),s:set,p:/[$.]/.test(raw)?n:n/100})}return out}
+async function loadCatalog(){if(catalog||!S.cfg.catalogo)return catalog;try{const r=await fetch('/_blob/'+S.cfg.catalogo.id);catalog=buildCatalog(await r.text())}catch(e){catalog=null}return catalog}
+function buscarPrecio(c){if(!catalog)return null;const name=norm(c.nombre).split(' ').filter(Boolean),num=String(c.numero||'').split('/')[0].replace(/^0+/,''),set=norm(c.set).split(' ').filter(w=>w.length>2);let best=null,bs=0;for(const r of catalog){if(!name.every(w=>r.n.includes(w)))continue;let sc=2;const hasNum=num&&(r.n.includes('#'+num)||r.n.split(' ').includes(num));if(hasNum)sc+=3;const ov=set.filter(w=>r.s.includes(w)).length;sc+=ov;if(!hasNum&&!ov)continue;if(sc>bs){bs=sc;best=r}}return best?best.p:null}
+
+/* ---- agente valuador ---- */
+const PROMPT=`Eres el valuador de un negocio que compra lotes de cartas Pokémon a particulares en México. Mira las fotos y responde SOLO con un objeto JSON, sin texto antes ni después, con esta forma:
+{"cartas":[{"nombre":"nombre de la carta como está impreso","set":"nombre del set","numero":"número de colección, por ejemplo 199/165","idioma":"es|en|jp|otro","estado":"NM|LP|MP|HP|DMG","confianza_estado":0.0,"senal_falsificacion":"texto corto o null","precio_usd":0.0,"nota":"texto corto o null"}],"comunes":0,"resumen":"una frase"}
+Reglas:
+- En "cartas" lista solo las cartas que se alcanzan a identificar y que pueden valer más de 1 dólar sin calificar: holos, ex, V, VMAX, ilustraciones especiales, entrenadores de arte completo y vintage. Una entrada por carta física.
+- En "comunes" pon el número estimado de cartas comunes o de bulk que se ven y que no listaste.
+- "estado": NM casi nueva, LP poco jugada, MP jugada, HP muy jugada, DMG dañada. Juzga bordes, esquinas, rayones y centrado. "confianza_estado" va de 0 a 1; usa menos de 0.6 si la foto es borrosa, tiene reflejo o la carta está en funda.
+- "senal_falsificacion": describe la señal si la tipografía, el color, el holo o el reverso no corresponden; si no hay señal, null.
+- "precio_usd": tu mejor estimación del precio de mercado en dólares de la carta sin calificar en estado casi nuevo. Si no puedes estimarlo, null. No inventes cartas que no se ven.`;
+async function valuar(l){
+  if(S.cfg.pausaValuador)return toast('El valuador está en pausa. Reanúdalo en Agentes para valuar.');
+  if(!sample)return toast('Esta vista no puede llamar a Claude. Abre el panel en claude.ai para usar el valuador.');
+  if(S.ui.run)return;
+  let caps=null;try{caps=await sample.limits()}catch(e){}
+  if(!caps||!caps.images)return toast('Esta vista no puede enviar fotos a Claude, así que el valuador no puede leerlas.');
+  let blobs=[];try{blobs=await blobsDe(l)}catch(e){return toast(e.message+'. Vuelve a subir las fotos.')}
+  if(!blobs.length)return toast('Sube al menos una foto del lote para valuarlo.');
+  const per=Math.max(1,caps.images.maxCount||1),ctl=new AbortController();
+  S.ui.run={lote:l.id,done:0,total:blobs.length,ctl};render(true);
+  const t0=Date.now();let found=[],comunes=0,resumen='';
+  try{
+    await loadCatalog();
+    for(let i=0;i<blobs.length;i+=per){const r=await sample.json(PROMPT,{images:blobs.slice(i,i+per),modelTier:'complex',cache:false,signal:ctl.signal});if(r&&Array.isArray(r.cartas))found.push(...r.cartas);comunes+=Math.max(0,parseInt(r&&r.comunes)||0);if(r&&r.resumen)resumen=String(r.resumen).slice(0,200);S.ui.run.done=Math.min(blobs.length,i+per);render(true)}
+  }catch(e){
+    S.ui.run=null;render(true);
+    const msg={cancelled:'Valuación detenida. No se guardó nada.',not_granted:'No diste permiso para usar Claude, así que el valuador no corrió.',rate_limited:'Claude está recibiendo muchas solicitudes. Espera un minuto y vuelve a valuar.',image_rejected:'Claude no aceptó una de las fotos. Quítala o vuelve a tomarla.',invalid_json:'El valuador respondió en un formato que no se pudo leer. Vuelve a valuar.',refused:'Claude se negó a valuar estas fotos.'}[e&&e.code]||('El valuador falló: '+(e&&e.message||e));
+    if(!e||e.code!=='cancelled')logEv('Valuador','Error al valuar '+l.id+': '+msg,'error');
+    return toast(msg);
+  }
+  try{
+    for(const old of cartasDe(l.id))await db.doc('cartas/'+old.id).delete();
+    let i=0,falsas=0,inciertas=0,conCat=0;
+    for(const c of found){
+      const est=ORD.includes(c.estado)?c.estado:'LP',conf=Number(c.confianza_estado);const incierto=!(conf>=.6);
+      const usada=incierto?ORD[Math.min(4,ORD.indexOf(est)+1)]:est;
+      const pc=buscarPrecio(c),usd=pc!=null?pc:(typeof c.precio_usd==='number'&&c.precio_usd>0?c.precio_usd:null);
+      const valuado=usd==null?0:Math.round(usd*S.cfg.fx*COND[usada][1]);
+      const falsa=c.senal_falsificacion?String(c.senal_falsificacion).slice(0,160):null;
+      if(falsa)falsas++;if(incierto)inciertas++;if(pc!=null)conCat++;
+      await db.doc('cartas/'+l.id+'-'+String(++i).padStart(3,'0')).set({lote:l.id,nombre:String(c.nombre||'Sin identificar').slice(0,80),set:String(c.set||'').slice(0,80),numero:String(c.numero||'').slice(0,20),idioma:String(c.idioma||'').slice(0,8),estado:est,estadoUsado:usada,incierto,falsa,usd,fuente:pc!=null?'PriceCharting':usd!=null?'Estimación del modelo':'Sin precio',valuado,canal:canalDe(valuado,usd==null?0:usd*COND[usada][1]),nota:c.nota?String(c.nota).slice(0,160):null,creado:new Date().toISOString()});
+    }
+    await upLote(l.id,{etapa:'Valuado',comunes,resumen,valuadoEn:new Date().toISOString()});
+    const seg=Math.round((Date.now()-t0)/1000);
+    await logEv('Valuador','Valuó '+l.id+': '+found.length+' cartas con valor y '+comunes+' comunes en '+seg+' s. '+conCat+' con precio de PriceCharting.'+(inciertas?' '+inciertas+' con estado incierto, valuadas un grado abajo.':'')+(falsas?' '+falsas+' con señal de falsificación, fuera del valor.':''),falsas||inciertas?'hallazgo':'ok');
+    toast('Valuación de '+l.id+' lista: '+found.length+' cartas con valor y '+comunes+' comunes.');
+  }catch(e){fail(e)}
+  S.ui.run=null;render(true);
+}
+
+/* ---- acciones ---- */
+async function crearLote(){const vend=val('f-vend');if(!vend)return toast('Escribe el nombre del vendedor.');const id=nextId('L',S.lotes),files=S.ui.newFiles||[];try{await db.doc('lotes/'+id).set({vendedor:vend,ciudad:val('f-ciu'),pide:numv('f-pide'),nota:val('f-nota'),etapa:'Fotos pendientes',fotos:[],creado:new Date().toISOString()});if(!S.cfg.inicio)await db.doc('config/main').set({...S.cfg,inicio:today()});S.ui.sel=id;S.ui.nuevo=false;S.ui.newFiles=null;if(files.length)await guardarFotos({id,fotos:[],etapa:'Fotos pendientes'},files);toast('Lote '+id+' registrado.')}catch(e){fail(e)}render(true)}
+async function proponer(l){const m=numv('f-oferta'),v=valorLote(l),tope=topeDe(v);if(!m||m<=0)return toast('Escribe el monto de la oferta.');if(m>tope)return toast('Bloqueado: '+money(m)+' supera el tope de '+money(tope)+'. Ninguna oferta puede pasar del '+S.cfg.tope+'% del valor neto.');try{await db.doc('ofertas/'+nextId('A',S.ofertas)).set({tipo:'Compra',lote:l.id,monto:m,tope,valor:Math.round(v),estado:'Pendiente',creado:new Date().toISOString()});await upLote(l.id,{etapa:'Oferta por aprobar'});toast('Oferta de '+money(m)+' enviada a Aprobaciones.')}catch(e){fail(e)}}
+async function pedirPago(l){const o=S.ofertas.filter(x=>x.lote===l.id&&x.tipo==='Compra'&&x.estado==='Aprobada').pop();if(!o)return;try{await db.doc('ofertas/'+nextId('A',S.ofertas)).set({tipo:'Pago',lote:l.id,monto:o.monto,tope:o.tope,valor:o.valor,estado:'Pendiente',creado:new Date().toISOString()});await upLote(l.id,{etapa:'Pago por aprobar'});toast('Pago de '+money(o.monto)+' enviado a Aprobaciones.')}catch(e){fail(e)}}
+async function decidir(o,ok){try{await db.doc('ofertas/'+o.id).update({estado:ok?'Aprobada':'Rechazada',decidido:new Date().toISOString()});const et=o.tipo==='Compra'?(ok?'Oferta aprobada':'Valuado'):(ok?'Comprado':'Oferta aprobada');const d={etapa:et};if(o.tipo==='Pago'&&ok){d.pagado=o.monto;d.comprado=today()}await upLote(o.lote,d);S.ui.ap=null;toast(o.tipo==='Compra'?(ok?'Oferta de '+money(o.monto)+' aprobada. Envíasela al vendedor y registra su respuesta en Negociaciones.':'Oferta rechazada. El lote '+o.lote+' vuelve a Valuado.'):(ok?'Pago de '+money(o.monto)+' aprobado. Págale al vendedor; el lote '+o.lote+' ya está en Inventario.':'Pago cancelado. El lote '+o.lote+' sigue con la oferta aprobada.'))}catch(e){fail(e)}}
+async function guardarCarta(c){const d={estadoVerificado:val('e-est')||null,canal:val('e-canal'),publicado:numv('e-pub'),fechaPub:val('e-fpub')||null,vendido:numv('e-ven'),fechaVenta:val('e-fven')||null};if(d.publicado&&!d.fechaPub)d.fechaPub=today();if(d.vendido&&!d.fechaVenta)d.fechaVenta=today();const v=numv('e-val');if(v!=null&&v!==c.valuado){d.valuado=v;d.fuente='Corregido a mano'}try{await db.doc('cartas/'+c.id).update(d);S.ui.edit=null;toast(d.vendido?c.nombre+' registrada como vendida en '+money(d.vendido)+'.':'Cambios de '+c.nombre+' guardados.')}catch(e){fail(e)}render(true)}
+async function guardarCfg(extra){const d={...S.cfg,...extra};for(const k of ['fx','tope','feeEbay','feeWhatnot','feeML','iva','isr','empaque','envio','bulk','minEbayUsd','minMLmxn']){const n=numv('c-'+k);if(n!=null)d[k]=n}try{await db.doc('config/main').set(d);toast('Supuestos guardados. Los valores netos y los topes nuevos ya usan estos números.')}catch(e){fail(e)}render(true)}
+async function subirCatalogo(file){if(!assets)return toast('Esta vista no puede almacenar archivos.');try{const text=await file.text(),cat=buildCatalog(text);const r=await assets.upload(new Blob([text],{type:'text/csv'}));catalog=cat;await db.doc('config/main').set({...S.cfg,catalogo:{id:r.id,filas:cat.length,fecha:today()}});logEv('Valuador','Archivo de precios de PriceCharting cargado: '+cat.length+' cartas.');toast('Archivo cargado: '+cat.length+' cartas Pokémon con precio.')}catch(e){toast('No se pudo cargar el archivo: '+(e.message||e))}}
+async function exportar(){const esc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const out=(rows,cols)=>[cols.join(','),...rows.map(r=>cols.map(c=>esc(typeof r[c]==='object'&&r[c]?JSON.stringify(r[c]):r[c])).join(','))].join('\n');const data='LOTES\n'+out(S.lotes,['id','vendedor','ciudad','pide','etapa','comunes','pagado','comprado','creado'])+'\n\nCARTAS\n'+out(S.cartas,['id','lote','nombre','set','numero','estado','estadoVerificado','usd','fuente','valuado','canal','publicado','fechaPub','vendido','fechaVenta'])+'\n\nOFERTAS\n'+out(S.ofertas,['id','tipo','lote','monto','tope','valor','estado','creado','decidido']);try{await downloads.save({filename:'cartas-arbitraje-'+today()+'.csv',data})}catch(e){if(e&&e.code!=='declined')toast('No se pudo exportar: '+(e.message||e))}}
+
+/* ---- vistas ---- */
+const head=(t,sub)=>$('header',{class:'col'},$('h1',null,t),$('p',{class:'sm mut'},sub));
+const kv=(k,v,cls)=>$('div',{style:'flex:1 1 130px'},$('div',{class:'cap'},k),$('div',{class:'mono '+(cls||''),style:'font-size:16px'},v));
+const empty=(t,p,extra)=>$('div',{class:'col',style:'padding-block:24px;max-width:68ch'},$('h2',null,t),$('p',{class:'sm mut'},p),extra);
+function barTope(monto,valor){const p=valor?monto/valor*100:0,over=p>S.cfg.tope;return $('div',{class:'col'},$('div',{class:'track','aria-hidden':'true'},$('div',{class:'fill',style:'width:'+Math.min(100,p)+'%;background:var(--'+(over?'err':'ok')+')'}),$('div',{class:'mark',style:'left:'+S.cfg.tope+'%'})),$('div',{class:'sm b '+(over?'err':'ok')},over?'Supera el tope: '+pct(p)+' del valor neto.':'Dentro del tope: '+pct(p)+' del valor neto, '+money(topeDe(valor)-monto)+' bajo el límite.'))}
+const thumbs=l=>l.fotos&&l.fotos.length?$('div',{class:'thumbs'},l.fotos.map((id,i)=>$('img',{src:'/_blob/'+id,alt:'Foto '+(i+1)+' del lote '+l.id,loading:'lazy'}))):null;
+
+function vAprobaciones(){
+  const pend=S.ofertas.filter(o=>o.estado==='Pendiente'),hist=S.ofertas.filter(o=>o.estado!=='Pendiente').sort((a,b)=>(b.decidido||'').localeCompare(a.decidido||''));
+  const sel=pend.find(o=>o.id===S.ui.ap)||pend[0];
+  const out=[head('Aprobaciones','Nada se compra ni se paga sin tu aprobación. '+(pend.length?'Quedan '+pend.length+' por revisar.':''))];
+  if(!sel)out.push(empty('No hay nada por aprobar','Aquí aparecen las ofertas y los pagos de los lotes valuados. Para crear una, valúa un lote y propón una oferta.',$('p',null,$('a',{href:'#negociaciones'},'Ir a Negociaciones'))));
+  else{const l=lote(sel.lote)||{};
+    out.push($('div',{class:'row',style:'align-items:flex-start'},
+      $('section',{class:'col','aria-label':'Cola de aprobaciones',style:'flex:1 1 300px;max-width:380px;gap:4px'},pend.map(o=>{const lo=lote(o.lote)||{};return $('button',{class:'item','aria-pressed':String(o.id===sel.id),onclick:()=>{S.ui.ap=o.id;render(true)}},$('span',{class:'cap',style:'display:flex;justify-content:space-between'},$('span',null,o.tipo+' · '+o.id),$('span',null,ago(o.creado))),$('span',{class:'b',style:'display:block'},'Lote '+o.lote),$('span',{class:'sm mut',style:'display:flex;justify-content:space-between'},$('span',null,lo.vendedor||''),$('span',{class:'mono',style:'color:var(--ink)'},money(o.monto))))})),
+      $('section',{class:'card','aria-label':'Detalle',style:'flex:2 1 440px'},
+        $('div',{class:'col'},$('div',{class:'cap'},sel.tipo+' · '+sel.id+' · '+(l.vendedor||'')+(l.ciudad?' · '+l.ciudad:'')),$('h2',{style:'font-size:24px;line-height:32px'},(sel.tipo==='Compra'?'Oferta por el lote ':'Pago del lote ')+sel.lote),$('p',{class:'sm mut'},(l.resumen||'')+(l.pide?' El vendedor pide '+money(l.pide)+'.':''))),
+        thumbs(l),
+        $('div',{class:'col'},$('div',{class:'row'},kv('Valor neto estimado',money(sel.valor)),kv('Tope ('+S.cfg.tope+'%)',money(sel.tope)),kv(sel.tipo==='Compra'?'Oferta propuesta':'Pago acordado',money(sel.monto),'b')),barTope(sel.monto,sel.valor)),
+        $('div',{class:'row'},$('div',{class:'col',style:'flex:1 1 220px'},$('div',{class:'cap'},'Valuador'),$('p',{class:'sm'},cartasDe(sel.lote).length+' cartas con valor y '+(l.comunes||0)+' comunes. '+cartasDe(sel.lote).filter(c=>c.incierto).length+' con estado incierto, valuadas un grado abajo.')),$('div',{class:'col',style:'flex:1 1 220px'},$('div',{class:'cap'},'Riesgo'),$('p',{class:'sm'},cartasDe(sel.lote).filter(c=>c.falsa).length+' cartas con señal de falsificación, fuera del valor. '+(sel.tipo==='Pago'?'El pago es irreversible.':'')))),
+        $('div',{class:'acts'},$('button',{class:'btn btn-p',onclick:()=>decidir(sel,true)},sel.tipo==='Compra'?'Aprobar oferta de '+money(sel.monto):'Aprobar pago de '+money(sel.monto)),$('button',{class:'btn',style:'min-height:48px',onclick:()=>decidir(sel,false)},sel.tipo==='Compra'?'Rechazar oferta':'Cancelar pago'),$('a',{class:'sm',href:'#negociaciones',onclick:()=>{S.ui.sel=sel.lote}},'Ver el lote en Negociaciones')))));}
+  if(hist.length)out.push($('section',{class:'col','aria-label':'Historial'},$('h2',null,'Decisiones anteriores'),$('div',{class:'scroll'},$('table',null,$('thead',null,$('tr',null,['Aprobación','Lote','Monto','Tope','Decisión','Cuándo'].map(x=>$('th',null,x)))),$('tbody',null,hist.slice(0,20).map(o=>$('tr',null,$('td',null,o.tipo+' · '+o.id),$('td',{class:'mono'},o.lote),$('td',{class:'mono'},money(o.monto)),$('td',{class:'mono'},money(o.tope)),$('td',{class:'b '+(o.estado==='Aprobada'?'ok':'err')},o.estado),$('td',null,o.decidido?ago(o.decidido):''))))))));
+  return out;
+}
+
+function vNegociaciones(){
+  const act=S.lotes.filter(l=>!['Comprado','Cerrado'].includes(l.etapa)).sort((a,b)=>b.id.localeCompare(a.id));
+  const sel=act.find(l=>l.id===S.ui.sel)||act[0];
+  const out=[$('div',{class:'row',style:'justify-content:space-between;align-items:flex-start'},head('Negociaciones',act.length?act.length+' lotes en negociación. El negociador de WhatsApp aún no existe: registra aquí cada lote y su avance.':'El negociador de WhatsApp aún no existe: registra aquí cada lote que te ofrezcan.'),S.ui.nuevo?null:$('button',{class:act.length?'btn':'btn btn-p',onclick:()=>{S.ui.nuevo=true;render(true)}},'Registrar lote'))];
+  if(S.ui.nuevo)out.push($('section',{class:'card','aria-label':'Lote nuevo'},$('h2',null,'Lote nuevo'),$('div',{class:'row'},$('label',{for:'f-vend'},'Vendedor',$('input',{id:'f-vend',autocomplete:'off'})),$('label',{for:'f-ciu'},'Ciudad',$('input',{id:'f-ciu',autocomplete:'off'})),$('label',{for:'f-pide'},'Cuánto pide, en pesos',$('input',{id:'f-pide',inputmode:'decimal'}))),$('label',{for:'f-nota'},'Nota',$('input',{id:'f-nota',placeholder:'Por ejemplo: unas 300 cartas, la mayoría de Escarlata y Púrpura'})),$('label',{for:'f-fotos'},'Fotos del lote',$('input',{id:'f-fotos',type:'file',accept:'image/*',multiple:true,onchange:e=>{S.ui.newFiles=[...e.target.files]}}),$('span',{class:'cap'},'Una foto por grupo de cartas, sin repetir cartas entre fotos. Con buena luz y sin reflejo.')),$('div',{class:'acts'},$('button',{class:'btn btn-p',onclick:crearLote},'Guardar lote'),$('button',{class:'btn',style:'min-height:48px',onclick:()=>{S.ui.nuevo=false;render(true)}},'Cancelar'))));
+  if(!act.length&&!S.ui.nuevo)out.push(empty('Todavía no hay lotes','Registra el primer lote con sus fotos. El valuador identifica las cartas, estima el valor neto y calcula el tope de oferta.'));
+  if(sel&&!S.ui.nuevo){
+    const v=valorLote(sel),cs=cartasDe(sel.id),run=S.ui.run&&S.ui.run.lote===sel.id?S.ui.run:null,nf=(sel.fotos||[]).length||(S.ui.filesLote===sel.id?S.ui.files.length:0);
+    const acts=[];
+    if(run)acts.push($('div',{class:'col',style:'flex:1 1 100%'},$('div',{class:'sm b',role:'status'},'El valuador está leyendo las fotos: '+run.done+' de '+run.total+'. Cada grupo tarda hasta dos minutos.'),$('div',{class:'track'},$('div',{class:'fill',style:'background:var(--ink);width:'+(run.done/run.total*100)+'%'}))),$('button',{class:'btn',onclick:()=>run.ctl.abort()},'Detener valuación'));
+    else if(['Fotos pendientes','Por valuar','Valuado'].includes(sel.etapa)){
+      if(sel.etapa==='Valuado'&&v!=null)acts.push($('label',{for:'f-oferta',style:'flex:0 1 220px'},'Oferta, en pesos',$('input',{id:'f-oferta',inputmode:'decimal',placeholder:'Máximo '+money(topeDe(v))})),$('button',{class:'btn btn-p',style:'align-self:flex-end',onclick:()=>proponer(sel)},'Enviar oferta a Aprobaciones'));
+      acts.push($('button',{class:sel.etapa==='Valuado'?'btn':'btn btn-p',style:'align-self:flex-end',disabled:!nf,onclick:()=>valuar(sel)},sel.etapa==='Valuado'?'Volver a valuar':'Valuar con el agente'));
+    }else if(sel.etapa==='Oferta por aprobar'||sel.etapa==='Pago por aprobar')acts.push($('a',{href:'#aprobaciones',class:'sm b'},'Decidir en Aprobaciones'));
+    else if(sel.etapa==='Oferta aprobada')acts.push($('button',{class:'btn btn-p',onclick:()=>pedirPago(sel)},'El vendedor aceptó: pedir aprobación del pago'),$('button',{class:'btn',style:'min-height:48px',onclick:()=>upLote(sel.id,{etapa:'Rechazado'}).catch(fail)},'El vendedor no aceptó'));
+    out.push($('div',{class:'row',style:'align-items:flex-start'},
+      $('section',{class:'col','aria-label':'Lotes',style:'flex:1 1 280px;max-width:360px;gap:4px'},act.map(l=>$('button',{class:'item','aria-pressed':String(l.id===sel.id),onclick:()=>{S.ui.sel=l.id;render(true)}},$('span',{class:'cap',style:'display:flex;justify-content:space-between'},$('span',null,l.id),$('span',null,ago(l.creado))),$('span',{class:'b',style:'display:block'},l.vendedor),$('span',{class:'sm '+(/aprobar/.test(l.etapa)?'warn b':l.etapa==='Rechazado'?'err b':'mut')},l.etapa)))),
+      $('section',{class:'card','aria-label':'Detalle del lote',style:'flex:2 1 460px'},
+        $('div',{class:'col'},$('div',{class:'cap'},sel.id+' · '+sel.etapa+(sel.ciudad?' · '+sel.ciudad:'')),$('h2',{style:'font-size:24px;line-height:32px'},sel.vendedor),$('p',{class:'sm mut'},[sel.nota,sel.pide?'Pide '+money(sel.pide)+'.':null,sel.resumen].filter(Boolean).join(' '))),
+        thumbs(sel),
+        ['Fotos pendientes','Por valuar','Valuado'].includes(sel.etapa)?$('label',{for:'f-mas'},nf?'Agregar más fotos ('+nf+' cargadas)':'Fotos del lote',$('input',{id:'f-mas',type:'file',accept:'image/*',multiple:true,onchange:e=>guardarFotos(sel,e.target.files).catch(x=>toast(x.message||String(x)))})):null,
+        v!=null?$('div',{class:'row'},kv('Valor neto estimado',money(v)),kv('Tope de oferta ('+S.cfg.tope+'%)',money(topeDe(v)),'b'),kv('Cartas con valor',cs.length),kv('Comunes',sel.comunes||0)):null,
+        v!=null&&sel.pide?barTope(sel.pide,v):null,
+        acts.length?$('div',{class:'acts',style:'align-items:flex-start'},acts):null,
+        cs.length?tablaCartas(cs,false):null)));
+  }
+  return out;
+}
+function tablaCartas(cs,inv){
+  return $('div',{class:'scroll'},$('table',null,$('thead',null,$('tr',null,(inv?['Carta','Estado','Valuación','Publicado','Canal','Días en venta','']:['Carta','Estado en foto','Precio base','Valuación','Canal sugerido']).map((x,i)=>$('th',{class:/Valua|Publi|Precio/.test(x)?'num':null},x)))),$('tbody',null,cs.map(c=>{
+    const nombre=$('td',null,$('div',{class:'b'},c.nombre),$('div',{class:'cap'},[c.set,c.numero].filter(Boolean).join(' · ')),c.falsa?$('div',{class:'cap err'},'Posible falsificación: '+c.falsa):null);
+    if(!inv)return $('tr',null,nombre,$('td',null,COND[c.estado][0],c.incierto?$('div',{class:'cap warn'},'Incierto: se valúa como '+COND[c.estadoUsado][0].toLowerCase()):null),$('td',{class:'mono num'},c.usd!=null?'US$'+c.usd.toFixed(2):'—',$('div',{class:'cap'},c.fuente)),$('td',{class:'mono num b'},c.falsa?'$0':money(c.valuado)),$('td',null,c.canal));
+    let d=null,cls='',nota='Sin publicar';
+    if(c.vendido){d=c.fechaPub?days(c.fechaPub,c.fechaVenta):null;cls='ok';nota='Vendida en '+money(c.vendido)}else if(c.fechaPub){d=days(c.fechaPub,today());cls=d>21?'err':d>=14?'warn':'';nota=d>21?'Pasó la meta de 21 días':d>=14?'Toca bajar el precio':'En plazo'}
+    const tr=$('tr',null,nombre,$('td',null,COND[c.estadoVerificado||c.estado][0],$('div',{class:'cap'},c.estadoVerificado?'Verificado en mano':'Leído en foto')),$('td',{class:'mono num'},money(c.valuado),$('div',{class:'cap'},c.fuente)),$('td',{class:'mono num'},c.publicado?money(c.publicado):'—'),$('td',null,c.canal),$('td',null,$('span',{class:'mono b '+cls},d!=null?d+' días':'—'),$('div',{class:'cap '+cls},nota)),$('td',null,$('button',{class:'btn','aria-label':'Editar '+c.nombre,onclick:()=>{S.ui.edit=S.ui.edit===c.id?null:c.id;render(true)}},'Editar')));
+    if(S.ui.edit!==c.id)return tr;
+    return [tr,$('tr',null,$('td',{colspan:'7',style:'background:var(--s2)'},$('div',{class:'col gap24'},$('div',{class:'row'},$('label',{for:'e-est'},'Estado verificado en mano',$('select',{id:'e-est'},$('option',{value:''},'Sin verificar'),ORD.map(k=>$('option',{value:k,selected:c.estadoVerificado===k},COND[k][0])))),$('label',{for:'e-val'},'Valuación, en pesos',$('input',{id:'e-val',inputmode:'decimal',value:String(c.valuado||0)})),$('label',{for:'e-canal'},'Canal',$('select',{id:'e-canal'},CANALES.map(k=>$('option',{value:k,selected:c.canal===k},k))))),$('div',{class:'row'},$('label',{for:'e-pub'},'Precio publicado, en pesos',$('input',{id:'e-pub',inputmode:'decimal',value:c.publicado?String(c.publicado):''})),$('label',{for:'e-fpub'},'Fecha de publicación',$('input',{id:'e-fpub',type:'date',value:c.fechaPub||''})),$('label',{for:'e-ven'},'Precio de venta, en pesos',$('input',{id:'e-ven',inputmode:'decimal',value:c.vendido?String(c.vendido):''})),$('label',{for:'e-fven'},'Fecha de venta',$('input',{id:'e-fven',type:'date',value:c.fechaVenta||''}))),$('div',{class:'acts'},$('button',{class:'btn btn-p',onclick:()=>guardarCarta(c)},'Guardar cambios'),$('button',{class:'btn',style:'min-height:48px',onclick:()=>{S.ui.edit=null;render(true)}},'Cancelar')))))];
+  }))));
+}
+
+function finLote(l){const cs=cartasDe(l.id),sold=cs.filter(c=>c.vendido);const bruto=sold.reduce((a,c)=>a+c.vendido,0),netoV=sold.reduce((a,c)=>a+netoVenta(c.vendido,c.canal),0);return{cs,sold,bruto,netoV,ganancia:netoV-(l.pagado||0)-S.cfg.empaque-S.cfg.envio,margen:bruto?(netoV-(l.pagado||0)-S.cfg.empaque-S.cfg.envio)/bruto*100:null}}
+function vInventario(){
+  const lots=S.lotes.filter(l=>['Comprado','Cerrado'].includes(l.etapa)).sort((a,b)=>b.id.localeCompare(a.id));
+  const out=[head('Inventario','Cada lote comprado, abierto carta por carta. La meta es vender cada carta en 21 días o menos.')];
+  if(!lots.length){out.push(empty('Todavía no hay lotes comprados','Un lote llega aquí cuando apruebas su pago. Después verificas cada carta en mano, la publicas y registras su venta.',$('p',null,$('a',{href:'#negociaciones'},'Ir a Negociaciones'))));return out}
+  const sel=lots.find(l=>l.id===S.ui.inv)||lots[0],f=finLote(sel),rec=f.netoV,pag=sel.pagado||0;
+  out.push($('div',{class:'acts',role:'group','aria-label':'Elegir lote',style:'gap:8px'},lots.map(l=>$('button',{class:'pill','aria-pressed':String(l.id===sel.id),onclick:()=>{S.ui.inv=l.id;S.ui.edit=null;render(true)}},l.id+(l.etapa==='Cerrado'?' · cerrado':'')))));
+  out.push($('section',{class:'col','aria-label':'Resumen del lote'},$('div',{class:'cap'},sel.id+' · comprado el '+(sel.comprado||'')+' a '+sel.vendedor+' · '+(f.cs.length+(sel.comunes||0))+' cartas'),$('div',{class:'row'},kv('Pagado',money(pag)),kv('Valor neto estimado',money(valorLote(sel))),kv('Recuperado, neto de comisiones',money(rec),'b'),kv('Cartas vendidas',f.sold.length+' de '+f.cs.length)),$('div',{class:'track','aria-hidden':'true',style:'max-width:640px'},$('div',{class:'fill',style:'background:var(--ink);width:'+(pag?Math.min(100,rec/pag*100):0)+'%'})),$('div',{class:'acts'},$('span',{class:'sm mut'},rec>=pag?'Inversión cubierta: '+money(rec-pag)+' arriba de lo pagado.':'Recuperado '+pct(pag?rec/pag*100:0)+' de lo pagado. Faltan '+money(pag-rec)+'.'),sel.etapa==='Comprado'?$('button',{class:'btn',onclick:()=>upLote(sel.id,{etapa:'Cerrado',cerrado:today()}).then(()=>toast('Lote '+sel.id+' cerrado. Su margen ya cuenta en Evaluaciones.')).catch(fail)},'Cerrar lote '+sel.id):null)));
+  out.push(f.cs.length?tablaCartas(f.cs,true):empty('Este lote no tiene cartas con valor','El valuador solo encontró comunes.'));
+  return out;
+}
+
+function vAgentes(){
+  const ev=S.eventos.filter(e=>e.agente==='Valuador').sort((a,b)=>b.t.localeCompare(a.t)),hoy=ev.filter(e=>e.t.slice(0,10)===new Date().toISOString().slice(0,10)),errs=ev.filter(e=>e.tipo==='error'),hall=ev.find(e=>e.tipo==='hallazgo'),p=S.cfg.pausaValuador;
+  const otros=[['Negociador','Habla con vendedores por WhatsApp: pide fotos, ofrece y agenda la recolección.'],['Riesgo','Busca falsificaciones, vendedores dudosos y estados inciertos.'],['Comité','Aplica el tope de '+S.cfg.tope+'% y decide qué te propone.'],['Listador','Publica en eBay, Whatnot y Mercado Libre y baja precios al día 14.']];
+  return [head('Agentes','1 de 5 agentes existe: el valuador. Mientras tanto, el tope lo aplica el panel y lo demás lo registras tú.'),
+    $('div',{class:'acts',role:'group','aria-label':'Cadena de trabajo',style:'gap:8px'},['Negociador','Valuador','Riesgo','Comité','Tú apruebas','Listador'].map((s,i)=>[$('span',{class:'step',style:s==='Tú apruebas'?'background:var(--ink);color:var(--s0)':s==='Valuador'?'background:var(--tint)':'color:var(--mut)'},s),i<5?$('span',{class:'cap','aria-hidden':'true'},'→'):null])),
+    $('section',{'aria-label':'Estado de cada agente',style:'display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px'},
+      $('article',{class:'card'},$('div',{class:'col'},$('div',{style:'display:flex;justify-content:space-between;gap:8px;align-items:baseline'},$('h2',null,'Valuador'),$('span',{class:'sm b '+(p?'mut':errs.length&&errs[0]===ev[0]?'err':'ok')},p?'En pausa':errs.length&&errs[0]===ev[0]?'Con error':'Activo')),$('p',{class:'sm mut'},'Identifica cada carta en la foto, lee su estado y estima su valor.')),$('div',{class:'col'},$('div',null,$('div',{class:'cap'},'Hoy'),$('div',{class:'sm'},hoy.length?hoy.length+' registros de actividad':'Sin actividad')),$('div',null,$('div',{class:'cap'},'Último hallazgo'),$('div',{class:'sm'},hall?hall.texto:'Ninguno todavía')),$('div',null,$('div',{class:'cap'},'Errores'),$('div',{class:'sm '+(errs.length?'err':'mut')},errs.length?errs.length+' en total. Último: '+errs[0].texto:'Sin errores')),$('div',null,$('div',{class:'cap'},'Fuente de precios'),$('div',{class:'sm'},S.cfg.catalogo?'PriceCharting: '+S.cfg.catalogo.filas+' cartas, cargado el '+S.cfg.catalogo.fecha:'Estimación del modelo. Carga el archivo de PriceCharting en Plataformas para usar precios reales.'))),$('div',{style:'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto'},$('span',{class:'cap'},ev[0]?'Última actividad '+ago(ev[0].t):'Aún no ha corrido'),$('button',{class:'btn',onclick:()=>db.doc('config/main').set({...S.cfg,pausaValuador:!p}).then(()=>toast(p?'Valuador reanudado.':'Valuador en pausa. No valúa lotes hasta que lo reanudes.')).catch(fail)},p?'Reanudar valuador':'Pausar valuador'))),
+      otros.map(o=>$('article',{class:'card',style:'box-shadow:none;background:none'},$('div',{class:'col'},$('div',{style:'display:flex;justify-content:space-between;gap:8px;align-items:baseline'},$('h2',null,o[0]),$('span',{class:'sm b mut'},'Sin crear')),$('p',{class:'sm mut'},o[1]))))),
+    $('section',{class:'col','aria-label':'Actividad'},$('h2',null,'Actividad'),S.eventos.length?$('div',{class:'scroll'},$('table',null,$('thead',null,$('tr',null,$('th',{style:'width:110px'},'Cuándo'),$('th',{style:'width:110px'},'Agente'),$('th',null,'Qué hizo'))),$('tbody',null,[...S.eventos].sort((a,b)=>b.t.localeCompare(a.t)).slice(0,30).map(e=>$('tr',null,$('td',{class:'mono'},ago(e.t)),$('td',null,e.agente),$('td',null,e.tipo==='error'?$('span',{class:'err b'},'Error. '):null,e.texto)))))):$('p',{class:'sm mut'},'Aquí queda cada corrida del valuador: cartas leídas, hallazgos y errores.'))];
+}
+
+function vEvaluaciones(){
+  const sold=S.cartas.filter(c=>c.vendido&&c.valuado>0).map(c=>({...c,err:(c.vendido-c.valuado)/c.valuado*100,d:c.fechaPub?days(c.fechaPub,c.fechaVenta):null}));
+  const mErr=median(sold.map(c=>Math.abs(c.err))),cerr=S.lotes.filter(l=>l.etapa==='Cerrado').map(l=>finLote(l).margen).filter(x=>x!=null),mMar=median(cerr);
+  const ds=sold.map(c=>c.d).filter(x=>x!=null),lentas=S.cartas.filter(c=>!c.vendido&&c.fechaPub&&days(c.fechaPub,today())>21).length,maxD=Math.max(0,...ds,...S.cartas.filter(c=>!c.vendido&&c.fechaPub).map(c=>days(c.fechaPub,today())));
+  const goal=(t,v,st,cls,w,mark,sub)=>$('div',{class:'col'},$('div',{class:'cap'},t),$('div',{style:'display:flex;align-items:baseline;gap:8px;flex-wrap:wrap'},$('span',{class:'big'},v),$('span',{class:'sm b '+cls},st)),$('div',{class:'track','aria-hidden':'true'},$('div',{class:'fill',style:'width:'+Math.min(100,w)+'%;background:var(--'+(cls||'mut')+')'}),$('div',{class:'mark',style:'left:'+mark+'%'})),$('div',{class:'sm mut'},sub));
+  const out=[head('Evaluaciones','Las tres metas de validación a 13 semanas, calculadas con tus ventas registradas.'),
+    $('section',{'aria-label':'Las tres metas',style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px 48px'},
+      goal('Error mediano del valuador · meta 20% o menos',mErr==null?'Sin datos':pct(mErr),mErr==null?'':mErr<=20?'Cumple':'Faltan '+Math.ceil(mErr-20)+' puntos',mErr==null?'':mErr<=20?'ok':mErr<=35?'warn':'err',mErr==null?0:mErr/40*100,50,sold.length?'Sobre '+sold.length+' cartas vendidas.':'Se calcula al registrar la primera venta.'),
+      goal('Margen neto por lote · meta 25% o más',mMar==null?'Sin datos':pct(mMar),mMar==null?'':mMar>=25?'Cumple':'Faltan '+Math.ceil(25-mMar)+' puntos',mMar==null?'':mMar>=25?'ok':mMar>=15?'warn':'err',mMar==null?0:Math.max(0,mMar)/50*100,50,cerr.length?'Mediana de '+cerr.length+' lotes cerrados, después de comisiones e impuestos.':'Se calcula al cerrar el primer lote en Inventario.'),
+      goal('Días a venta · meta 21 o menos por carta',ds.length||maxD?maxD+' días':'Sin datos',!ds.length&&!maxD?'':maxD<=21?'Cumple':'Falla: '+Math.max(lentas,1)+' fuera de meta',!ds.length&&!maxD?'':maxD<=21?'ok':'err',maxD/30*100,70,ds.length?'La más lenta. La mediana de las vendidas es de '+Math.round(median(ds))+' días.':'Cuenta desde la fecha de publicación de cada carta.'))];
+  if(!sold.length){out.push(empty('Aún no hay ventas que comparar','Cuando registres una venta en Inventario, aquí verás el precio valuado frente al vendido, carta por carta.'));return out}
+  const ini=S.cfg.inicio||sold.reduce((m,c)=>c.fechaVenta<m?c.fechaVenta:m,today()),wk=Array.from({length:13},()=>[]);
+  for(const c of sold){const w=Math.floor(days(ini,c.fechaVenta)/7);if(w>=0&&w<13)wk[w].push(Math.abs(c.err))}
+  const meds=wk.map(a=>median(a)),top=Math.max(40,...meds.filter(x=>x!=null));
+  out.push($('section',{class:'col','aria-label':'Error del valuador por semana',style:'max-width:880px'},$('h2',null,'Error mediano del valuador por semana'),$('p',{class:'sm mut',style:'margin-bottom:16px'},'Diferencia entre el precio valuado y el precio real de venta.'),$('div',{class:'bars',role:'img','aria-label':'Error mediano por semana: '+meds.map((m,i)=>m==null?null:'semana '+(i+1)+', '+pct(m)).filter(Boolean).join('; ')+'. La meta es 20%.'},$('div',{style:'position:absolute;left:0;right:0;border-top:2px dashed var(--ink);bottom:'+(20/top*160)+'px'}),$('div',{class:'cap',style:'position:absolute;right:0;color:var(--ink);bottom:'+(20/top*160+4)+'px'},'Meta 20%'),meds.map(m=>$('div',{class:'bcol'},m==null?null:[$('span',{class:'mono'},pct(m)),$('div',{class:'bar',style:'height:'+Math.max(2,m/top*160)+'px'})]))),$('div',{'aria-hidden':'true',style:'display:flex;gap:8px'},meds.map((m,i)=>$('span',{class:'bcol cap'},'S'+(i+1))))));
+  out.push($('section',{class:'col','aria-label':'Valuado frente a vendido'},$('h2',null,'Valuado frente a vendido'),$('div',{class:'scroll'},$('table',null,$('thead',null,$('tr',null,['Carta','Valuado','Vendido','Error','Canal','Días','Fuente del precio'].map(x=>$('th',{class:/Valuado|Vendido|Error|Días/.test(x)?'num':null},x)))),$('tbody',null,sold.sort((a,b)=>Math.abs(b.err)-Math.abs(a.err)).slice(0,40).map(c=>$('tr',null,$('td',{class:'b'},c.nombre+(c.numero?' · '+c.numero:'')),$('td',{class:'mono num'},money(c.valuado)),$('td',{class:'mono num'},money(c.vendido)),$('td',{class:'mono num '+(Math.abs(c.err)>20?'err b':'')},(c.err>0?'+':'−')+pct(Math.abs(c.err))),$('td',null,c.canal),$('td',{class:'mono num'},c.d==null?'—':c.d),$('td',null,c.fuente)))))),$('p',{class:'cap'},'Ordenado del error más grande al más chico. Un error negativo significa que se vendió por menos de lo valuado.')));
+  return out;
+}
+
+function vPlataformas(){
+  const c=S.cfg,inp=(k,l)=>$('label',{for:'c-'+k},l,$('input',{id:'c-'+k,inputmode:'decimal',value:String(c[k])}));
+  const P={
+    'eBay':{rol:'Venta principal en Estados Unidos. La compra en eBay solo se propone: la haces tú.',puede:['Cuando exista el listador: publicar con la Trading API y enviar ofertas a quien vigila.'],no:['Comprar, pujar o pagar. eBay prohíbe pedidos sin revisión humana desde el 20 de febrero de 2026.'],campos:[inp('feeEbay','Comisión y conversión, %'),inp('minEbayUsd','Va a eBay desde, US$')]},
+    'Whatnot':{rol:'Venta de lotes y cartas medias en shows en vivo desde tu propia tienda.',puede:['Cuando exista el listador: crear artículos y programar shows.'],no:['Buscar o comprar en tiendas de otros.'],campos:[inp('feeWhatnot','Comisión, % (supuesto por confirmar)')]},
+    'Mercado Libre':{rol:'Venta nacional de cartas en español.',puede:['Cuando exista el listador: publicar, pausar y bajar precios.'],no:['Buscar anuncios de otros vendedores.','Comprar.'],campos:[inp('feeML','Comisión, %'),inp('iva','IVA incluido en la venta nacional, %'),inp('isr','ISR retenido, %'),inp('minMLmxn','Va a Mercado Libre desde, $')]},
+    'PriceCharting':{rol:'Fuente de precios de mercado. La licencia es de uso interno: estos precios no se publican ni se citan.',puede:['Dar al valuador el precio sin calificar de cada carta, desde el archivo diario.'],no:['Consultar la API en vivo: el panel no puede guardar tu token de forma segura.'],campos:[inp('fx','Tipo de cambio, pesos por dólar')]},
+    'Mercado Pago':{rol:'Pagos a vendedores. Hoy el pago lo haces tú después de aprobarlo aquí.',puede:['Nada todavía.'],no:['Pagar o transferir. Todo pago lo apruebas tú.'],campos:[inp('tope','Tope de oferta, % del valor neto'),inp('empaque','Empaque por lote, $'),inp('envio','Envío del lote hacia ti, $'),inp('bulk','Bulk, $ por carta común')]}};
+  const t=P[S.ui.tab]?S.ui.tab:'eBay',p=P[t],pc=t==='PriceCharting';
+  return [head('Plataformas','Ninguna plataforma está conectada por API todavía. Aquí defines los supuestos que usa el valuador para calcular el valor neto y el tope.'),
+    $('div',{role:'tablist','aria-label':'Plataformas',class:'acts',style:'gap:8px;border-bottom:1px solid var(--bd)'},Object.keys(P).map(k=>$('button',{class:'tab',role:'tab','aria-selected':String(k===t),onclick:()=>{S.ui.tab=k;render(true)}},k))),
+    $('section',{role:'tabpanel','aria-label':t,class:'col gap48'},
+      $('div',{class:'col'},$('div',{class:'acts',style:'align-items:baseline'},$('h2',{style:'font-size:24px;line-height:32px'},t),$('span',{class:'sm b '+(pc&&c.catalogo?'ok':'mut')},pc?(c.catalogo?'Archivo cargado: '+c.catalogo.filas+' cartas, '+c.catalogo.fecha:'Sin archivo de precios'):'Sin conectar')),$('p',{class:'sm mut',style:'max-width:68ch'},p.rol)),
+      pc?$('label',{for:'c-csv',style:'max-width:480px'},'Archivo diario de PriceCharting (CSV)',$('input',{id:'c-csv',type:'file',accept:'.csv,text/csv',onchange:e=>e.target.files[0]&&subirCatalogo(e.target.files[0])}),$('span',{class:'cap'},'Descárgalo de tu cuenta Legendary. El valuador busca cada carta por nombre, número y set, y usa el precio sin calificar.')):null,
+      $('div',{class:'row',style:'gap:24px 48px'},$('div',{class:'col',style:'flex:1 1 260px'},$('h2',null,'Lo que el agente puede hacer'),p.puede.map(x=>$('p',{class:'sm'},$('span',{class:'ok b'},'Permitido. '),x))),$('div',{class:'col',style:'flex:1 1 260px'},$('h2',null,'Lo que tiene bloqueado'),p.no.map(x=>$('p',{class:'sm'},$('span',{class:'err b'},'Bloqueado. '),x)))),
+      $('div',{class:'col gap24'},$('h2',null,'Supuestos'),$('div',{class:'row',style:'max-width:880px'},p.campos),$('div',null,$('button',{class:'btn btn-p',onclick:()=>guardarCfg()},'Guardar supuestos'))))];
+}
+
+/* ---- render ---- */
+function view(){const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)?h:'aprobaciones'}
+function render(force){
+  const a=document.activeElement;if(!force&&a&&main.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){pending=true;return}
+  pending=false;const v=view(),pend=S.ofertas.filter(o=>o.estado==='Pendiente').length;
+  document.getElementById('navs').replaceChildren(...VIEWS.map(([k,l])=>$('a',{class:'nav',href:'#'+k,'aria-current':k===v?'page':null},$('span',null,l),k==='aprobaciones'&&pend?$('span',{class:'cap',style:'color:var(--ink)'},pend):null)));
+  const w=S.cfg.inicio?Math.floor(days(S.cfg.inicio,today())/7)+1:null;document.getElementById('week').textContent=w?(w<=13?'Semana '+w+' de 13':'Semana '+w+': terminó la validación de 13 semanas'):'La semana 1 empieza con tu primer lote';
+  document.getElementById('export').hidden=!downloads||!S.lotes.length;
+  if(S.nodb){main.replaceChildren(head('El panel no puede guardar datos en esta vista','Ábrelo desde claude.ai con tu cuenta para leer y guardar lotes, cartas y aprobaciones.'));return}
+  if(!S.ready){main.replaceChildren($('h1',null,'Cargando el panel…'));return}
+  const y=window.scrollY;main.replaceChildren(...({aprobaciones:vAprobaciones,negociaciones:vNegociaciones,inventario:vInventario,agentes:vAgentes,evaluaciones:vEvaluaciones,plataformas:vPlataformas})[v]().flat(9).filter(Boolean));window.scrollTo(0,y);
+}
+window.addEventListener('hashchange',()=>render(true));
+main.addEventListener('focusout',()=>{if(pending)setTimeout(()=>render(),400)});
+document.getElementById('export').addEventListener('click',exportar);
+async function boot(){
+  render(true);const c=window.claude;if(!c||!c.use){S.nodb=true;return render(true)}
+  [db,sample,assets,downloads]=await Promise.all(['db','sample','assets','downloads'].map(n=>c.use(n).catch(()=>null)));
+  if(!db){S.nodb=true;return render(true)}
+  let n=0;const onErr=e=>toast('No se pudieron leer los datos: '+e.message);
+  for(const k of ['lotes','cartas','ofertas','eventos'])db.collection(k).onSnapshot(s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));if(++n>=4)S.ready=true;render()},onErr);
+  db.doc('config/main').onSnapshot(s=>{if(s.exists)S.cfg={...DEF,...s.data()};render()},onErr);
+  setTimeout(()=>{if(!S.ready){S.ready=true;render()}},6000);
+}
+boot();
+</script>
