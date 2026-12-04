@@ -1,0 +1,13 @@
+{
+  "name": "cartas-arbitraje",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "@vercel/blob": "latest"
+  },
+  "engines": { "node": "22.x" }
+}

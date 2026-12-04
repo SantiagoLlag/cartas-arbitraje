@@ -29,3 +29,27 @@ Agentes: solo existe el **valuador**. Negociador, riesgo, comité y listador est
 ## Colecciones
 
 `lotes`, `cartas`, `ofertas`, `eventos` y el documento `config/main`.
+
+## Versión en Vercel
+
+El mismo panel corre fuera de claude.ai. `scripts/build.mjs` arma `public/index.html` con el panel sin cambios y le antepone `public/shim.js`, un puente que ofrece las cuatro capacidades sobre las funciones de `api/`:
+
+| Capacidad | En Vercel |
+| --- | --- |
+| `db` | `api/data.js`: todo el estado en un JSON dentro de un almacén privado de Vercel Blob. Los cambios se envían en lote y se escriben con control de versión (`ifMatch`) |
+| `sample` | `api/sample.js`: llama a Claude con el SDK de Anthropic y salida con esquema JSON. 3 fotos por petición |
+| `assets` | `api/blob.js` y la ruta `/_blob/<id>`: fotos y archivo de precios en el mismo almacén |
+| `downloads` | Descarga directa en el navegador |
+
+Variables del proyecto en Vercel:
+
+| Variable | Para qué |
+| --- | --- |
+| `PANEL_PASSWORD` | Contraseña del panel. Sin ella, el panel no abre |
+| `ANTHROPIC_API_KEY` | Llave de la API de Claude para el valuador. Sin ella, todo funciona menos valuar |
+| `BLOB_READ_WRITE_TOKEN` | La crea Vercel al conectar el almacén de Blob |
+| `VALUADOR_MODEL` | Opcional. Modelo del valuador; por defecto `claude-opus-5-5` |
+
+Los datos de Vercel y los del panel de claude.ai son independientes.
+
+Prueba local sin Vercel: las funciones usan la carpeta de `LOCAL_DATA_DIR` cuando no hay token de Blob.
